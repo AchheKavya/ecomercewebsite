@@ -22,3 +22,42 @@ class ProductDetailView(View):
     def get(self, request, product_id):
         product = get_object_or_404(Product, id=product_id)
         return render(request, 'product detail.html', {'product': product})
+
+
+
+from django.shortcuts import redirect, get_object_or_404
+from .models import Product
+
+def add_to_cart(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+
+    cart = request.session.get('cart', {})
+
+    if str(product_id) in cart:
+        cart[str(product_id)] += 1
+    else:
+        cart[str(product_id)] = 1
+
+    request.session['cart'] = cart
+    request.session.modified = True
+
+    return redirect('cart')
+
+
+
+def cart_view(request):
+    cart = request.session.get('cart', {})
+    products = []
+    total = 0
+
+    for pid, qty in cart.items():
+        product = Product.objects.get(id=pid)
+        product.qty = qty
+        product.subtotal = product.price * qty
+        total += product.subtotal
+        products.append(product)
+
+    return render(request, 'cart.html', {
+        'products': products,
+        'total': total
+    })

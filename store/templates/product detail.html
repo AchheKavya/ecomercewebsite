@@ -101,11 +101,38 @@
 </body>
 </html> {% endcomment %}
 
-
+{% comment %} 
 <!DOCTYPE html>
 <html>
 <head>
     <title>{{ product.name }}</title>
+
+
+    <a href="{% url 'cart' %}" class="cart-icon">
+    🛒 Cart
+    <span class="cart-count">
+        {{ request.session.cart|length|default:0 }}
+    </span> 
+    </a>
+    <style>
+    .cart-icon {
+    position: relative;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.cart-count {
+    background: red;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 7px;
+    font-size: 12px;
+    margin-left: 5px;
+}
+    </style>
+
+
 
     <style>
         body {
@@ -178,6 +205,11 @@
     </style>
 </head>
 <body>
+    <a href="{% url 'products' product.category.id %}"
+   style="display:inline-block; margin-top:15px; color:#2874f0;">
+   ← Back to Products
+</a>
+
 
 <div class="product-container">
 
@@ -202,6 +234,171 @@
         <div class="actions">
             <a href="#" class="btn btn-cart">Add to Cart</a>
             <a href="#" class="btn btn-buy">Buy Now</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html> {% endcomment %}
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        .top-bar {
+            background: #2874f0;
+            padding: 15px 25px;
+            text-align: right;
+        }
+
+        .cart-icon {
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .cart-count {
+            background: red;
+            color: white;
+            border-radius: 50%;
+            padding: 3px 7px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-block;
+            margin: 20px;
+            color: #2874f0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Product layout */
+        .product-container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            gap: 40px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        .product-image img {
+            width: 350px;
+            height: 350px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .product-details h2 {
+            margin-top: 0;
+            font-size: 28px;
+            color: #212121;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 10px 0;
+        }
+
+        .description {
+            margin-top: 15px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .actions {
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            margin-right: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .btn-cart {
+            background: #ff9f00;
+        }
+
+        .btn-buy {
+            background: #fb641b;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <a href="{% url 'cart' %}" class="cart-icon">
+        🛒 Cart
+        <span class="cart-count">
+            {{ request.session.cart|length|default:0 }}
+        </span>
+    </a>
+</div>
+
+<!-- BACK -->
+<a href="{% url 'products' product.category.id %}" class="back-link">
+    ← Back to Products
+</a>
+
+<!-- PRODUCT -->
+<div class="product-container">
+
+    <!-- IMAGE -->
+    <div class="product-image">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <img src="https://via.placeholder.com/350">
+        {% endif %}
+    </div>
+
+    <!-- DETAILS -->
+    <div class="product-details">
+        <h2>{{ product.name }}</h2>
+        <p class="price">₹ {{ product.price }}</p>
+
+        <div class="description">
+            {{ product.description|linebreaks }}
+        </div>
+
+        <div class="actions">
+            <a href="{% url 'add_to_cart' product.id %}" class="btn btn-cart">
+                Add to Cart
+            </a>
+            <a href="#" class="btn btn-buy">
+                Buy Now
+            </a>
         </div>
     </div>
 

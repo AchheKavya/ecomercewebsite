@@ -1,50 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <title>Login | ShoppingKart</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
         body {
-            font-family: Arial;
-            background: #b1c5d9;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
         }
-        form {
-            width: 400px;
-            margin: 80px auto;
-            padding: 20px;
-            background: #fefffd;
-            border-radius: 6px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+        .login-container {
+            width: 380px;
+            background: #ffffff;
+            padding: 30px 25px;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
         }
-        input, button {
-            width: 95%;
-            padding: 9px;
-            margin: 8px 0;
-        }
-        button {
-            background: #2196F3;
-            color: white;
-            border: none;
-        }
-        .error {
-            color: red;
+
+        .login-container h2 {
             text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .login-container input:focus {
+            border-color: #4a90e2;
+            box-shadow: 0 0 4px rgba(74,144,226,0.4);
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            background: #4a90e2;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .login-container button:hover {
+            background: #357abd;
+        }
+
+        .error {
+            margin-top: 15px;
+            text-align: center;
+            color: #e53935;
+            font-size: 14px;
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                width: 90%;
+            }
         }
     </style>
 </head>
+
 <body>
 
-<h2 style="text-align:center;">Login</h2>
+<div class="login-container">
+    <h2>Login</h2>
 
-<form method="post">
-    {% csrf_token %}
-    <input type="email" name="email" placeholder="Email" required>
-    <input type="password" name="password" placeholder="Password" required>
-    <button type="submit">Login</button>
-</form>
+    <form method="post">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
 
-{% if error %}
-    <p class="error">{{ error }}</p>
-{% endif %}
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="footer-text">
+        © 2026 ShoppingKart
+    </div>
+</div>
 
 </body>
 </html>
