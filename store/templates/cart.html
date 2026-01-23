@@ -180,7 +180,7 @@
 
 <body>
 
-<!-- HEADER -->
+
 <div class="header">
     <h1>Your Cart</h1>
     <a href="/dashboard/" class="back-link">← Continue Shopping</a>
@@ -189,7 +189,7 @@
 {% if products %}
 <div class="page">
 
-    <!-- LEFT: CART ITEMS -->
+   
     <div class="cart-container">
         <div class="cart-title">Shopping Items</div>
 
@@ -201,10 +201,21 @@
             {% endif %}
 
             <div class="item-details">
-                <h3>{{ product.name }}</h3>
-                <p>Price: <span class="price">₹ {{ product.price }}</span></p>
-                <div class="qty-badge">Qty: {{ product.qty }}</div>
-            </div>
+    <h3>{{ product.name }}</h3>
+    <p>Price: <span class="price">₹ {{ product.price }}</span></p>
+    <div class="qty-badge">Qty: {{ product.qty }}</div>
+</div>
+<a href="{% url 'remove_from_cart' product.id %}"
+   style="display:inline-block;
+          margin-top:10px;
+          color:#d32f2f;
+          font-size:18px;
+          font-weight:bold;
+          text-decoration:none;">
+     Remove
+</a>
+
+
 
             <div class="subtotal">
                 ₹ {{ product.subtotal }}
