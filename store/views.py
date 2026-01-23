@@ -78,3 +78,27 @@ def remove_from_cart(request, product_id):
         request.session['cart'] = cart
 
     return redirect('cart')
+from django.shortcuts import redirect
+
+def increase_qty(request, product_id):
+    cart = request.session.get('cart', {})
+    pid = str(product_id)
+
+    cart[pid] = cart.get(pid, 1) + 1
+    request.session['cart'] = cart
+
+    return redirect('cart')
+
+
+def decrease_qty(request, product_id):
+    cart = request.session.get('cart', {})
+    pid = str(product_id)
+
+    if pid in cart:
+        if cart[pid] > 1:
+            cart[pid] -= 1
+        else:
+            del cart[pid]
+
+    request.session['cart'] = cart
+    return redirect('cart')
