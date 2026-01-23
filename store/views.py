@@ -2,9 +2,8 @@
 from django.views import View
 from django.shortcuts import render
 from .models import Category, Product
-from django.shortcuts import render, get_object_or_404
-from .models import Product
-
+from django.shortcuts import render, get_object_or_404,redirect
+from django.core.paginator import Paginator
 class CategoryListView(View):
     def get(self, request):
         categories = Category.objects.all()
@@ -14,7 +13,10 @@ class CategoryListView(View):
 class ProductListView(View):
     def get(self, request, category_id):
         products = Product.objects.filter(category_id=category_id)
-        return render(request, 'products.html', {'products': products})
+        paginator=Paginator(products,6)
+        page_number=request.GET.get('page')
+        page_obj=paginator.get_page(page_number)
+        return render(request, 'products.html', {'products': products,'page_obj':page_obj})
 
 
 
@@ -23,10 +25,6 @@ class ProductDetailView(View):
         product = get_object_or_404(Product, id=product_id)
         return render(request, 'product detail.html', {'product': product})
 
-
-
-from django.shortcuts import redirect, get_object_or_404
-from .models import Product
 
 def add_to_cart(request, product_id):
     product = get_object_or_404(Product, id=product_id)
@@ -61,3 +59,12 @@ def cart_view(request):
         'products': products,
         'total': total
     })
+
+
+# def product_list(request):
+#     product=Product.objects.all()
+#     paginator=Paginator(product,4)
+#     page_number=request.GET.get('page')
+#     page_obj=paginator.get_page(page_number)
+
+#     return render(request,'products.html',{'page_obj':page_obj})
