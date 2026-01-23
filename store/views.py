@@ -11,10 +11,17 @@ class CategoryListView(View):
         return render(request, 'categories.html', {'categories': categories})
 
 
+
 class ProductListView(View):
     def get(self, request, category_id):
-        products = Product.objects.filter(category_id=category_id)
-        return render(request, 'products.html', {'products': products})
+        category = get_object_or_404(Category, id=category_id)
+        products = Product.objects.filter(category=category)
+
+        return render(request, 'products.html', {
+            'products': products,
+            'category': category
+        })
+
 
 
 
@@ -61,3 +68,14 @@ def cart_view(request):
         'products': products,
         'total': total
     })
+
+
+def remove_from_cart(request, product_id):
+    cart = request.session.get('cart', {})
+    product_id = str(product_id)
+
+    if product_id in cart:
+        del cart[product_id]
+        request.session['cart'] = cart
+
+    return redirect('cart')

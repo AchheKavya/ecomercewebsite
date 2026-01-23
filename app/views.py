@@ -7,61 +7,53 @@ from django.core.mail import send_mail
 from django.contrib.auth.tokens import default_token_generator
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.utils.encoding import force_bytes
-
-
-# from django.shortcuts import render
-
-# def home(request):
-#     return render(request, 'home.html')
-# from django.views import View
-# from django.shortcuts import render
-
-# class SplashView(View):
-#     def get(self, request):
-#         return render(request, 'splash.html')
-
-# from django.views import View
-# from django.shortcuts import render
-# from .models import Banner
-
-# class SplashView(View):
-#     def get(self, request):
-#         banner = Banner.objects.filter(is_active=True).first()
-#         return render(request, 'splash.html', {'banner': banner})
-
-
-
 from django.shortcuts import render
-from django.views import View
+from django.contrib.auth.mixins import LoginRequiredMixin
+from store.models import Category 
+from django.shortcuts import render
 from .models import Banner
+from django.contrib.auth import logout
 
 class SplashView(View):
     def get(self, request):
         banner = Banner.objects.filter(is_active=True).first()
         return render(request, 'splash.html', {'banner': banner})
-
-
 def welcome(request):
     return render(request, 'welcome.html')
-
-
 class SignupView(View):
     def get(self, request):
         return render(request, 'signup.html')
 
     def post(self, request):
-        username = request.POST.get('username')
+        username_input = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
 
+      
+        if User.objects.filter(email=email).exists():
+            return render(request, 'signup.html', {
+                'error': 'Email already registered'
+            })
+
+        
+        base_username = username_input.lower().replace(" ", "")
+        username = base_username
+        counter = 1
+
+        while User.objects.filter(username=username).exists():
+            username = f"{base_username}_{counter}"
+            counter += 1
+
+    
         user = User.objects.create_user(
-            username=username,
+            username=username,   
             email=email,
             password=password
         )
         user.is_active = False
         user.save()
 
+        
         uid = urlsafe_base64_encode(force_bytes(user.pk))
         token = default_token_generator.make_token(user)
 
@@ -75,6 +67,8 @@ class SignupView(View):
         )
 
         return render(request, 'check_email.html')
+
+
 class VerifyAccountView(View):
     def get(self, request, uidb64, token):
         uid = urlsafe_base64_decode(uidb64).decode()
@@ -85,46 +79,67 @@ class VerifyAccountView(View):
             return redirect('login')
 
         return render(request, 'error.html')
-from django.contrib.auth import logout
 
+# class LoginView(View):
+#     def get(self, request):
+#         return render(request, 'login.html')
+
+#     def post(self, request):
+#         logout(request)
+
+#         username = request.POST.get('username')
+#         password = request.POST.get('password')
+
+#         user = authenticate(
+#             request,
+#             username=username,
+#             password=password
+#         )
+
+#         if user is not None and user.is_active:
+#             login(request, user)
+#             return redirect('dashboard')
+
+#         return render(request, 'login.html', {
+#             'error': 'Invalid username or password'
+#         })
 class LoginView(View):
     def get(self, request):
         return render(request, 'login.html')
 
     def post(self, request):
-       
+      
+        cart = request.session.get('cart')
+
         logout(request)
 
-        email = request.POST.get('email')
+        
+        if cart:
+            request.session['cart'] = cart
+
+        username = request.POST.get('username')
         password = request.POST.get('password')
 
-        users = User.objects.filter(email=email, is_active=True)
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
 
-        for user_obj in users:
-            user = authenticate(
-                request,
-                username=user_obj.username,
-                password=password
-            )
-            if user:
-                login(request, user)
-                return redirect('dashboard')
+        if user and user.is_active:
+            login(request, user)
+            return redirect('dashboard')
 
         return render(request, 'login.html', {
-            'error': 'Invalid email or password'
+            'error': 'Invalid username or password'
         })
+
+
 from django.contrib.auth import logout
 class LogoutView(View):
     def get(self, request):
         logout(request)
         return redirect('login')
-# class DashboardView(LoginRequiredMixin, View):
-#     def get(self, request):
-#         return render(request, 'dashboard.html')
-from django.views import View
-from django.shortcuts import render
-from django.contrib.auth.mixins import LoginRequiredMixin
-from store.models import Category   # 🔥 IMPORT FROM STORE APP
 
 class DashboardView(LoginRequiredMixin, View):
     def get(self, request):
