@@ -102,3 +102,20 @@ def decrease_qty(request, product_id):
 
     request.session['cart'] = cart
     return redirect('cart')
+
+
+from django.shortcuts import redirect
+
+def add_to_cart(request, product_id):
+    cart = request.session.get('cart', {})
+    pid = str(product_id)
+
+    cart[pid] = cart.get(pid, 0) + 1
+    request.session['cart'] = cart
+
+    # ✅ if buy=1 then go to cart
+    if request.GET.get("buy") == "1":
+        return redirect("cart")
+
+    # otherwise go back
+    return redirect(request.META.get("HTTP_REFERER", "dashboard"))

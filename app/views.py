@@ -8,9 +8,7 @@ from django.contrib.auth.tokens import default_token_generator
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.utils.encoding import force_bytes
 from django.shortcuts import render
-from django.contrib.auth.mixins import LoginRequiredMixin
 from store.models import Category 
-from django.shortcuts import render
 from .models import Banner
 from django.contrib.auth import logout
 
@@ -35,7 +33,6 @@ class SignupView(View):
                 'error': 'Email already registered'
             })
 
-        
         base_username = username_input.lower().replace(" ", "")
         username = base_username
         counter = 1

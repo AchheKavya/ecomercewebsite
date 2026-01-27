@@ -1,0 +1,247 @@
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #2874f0;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .order-card {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .order-card h3 {
+            margin: 0 0 10px;
+        }
+
+        .order-card p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+            font-size: 18px;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>My Orders</h2>
+    <a href="/dashboard/">← Back Home</a>
+</div>
+
+<div class="container">
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+            <h3>Order #{{ order.id }}</h3>
+            <p><b>Date:</b> {{ order.created_at }}</p>
+            <p><b>Total:</b> ₹ {{ order.total_amount }}</p>
+            <p><b>Address:</b> {{ order.address }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            🛒 No orders found. Start shopping!
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html> {% endcomment %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #2874f0;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .order-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .order-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .order-info p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .items-title {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .item-details h4 {
+            margin: 0;
+            font-size: 15px;
+            color: #222;
+        }
+
+        .item-details p {
+            margin: 4px 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>My Orders</h2>
+    <a href="/dashboard/">← Back Home</a>
+</div>
+
+<div class="container">
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+
+            <div class="order-info">
+                <h3>Order #{{ order.id }}</h3>
+                <p><b>Date:</b> {{ order.created_at }}</p>
+                <p><b>Total:</b> ₹ {{ order.total_amount }}</p>
+                <p><b>Address:</b> {{ order.address }}</p>
+            </div>
+
+            <div class="items-title">Ordered Items:</div>
+
+            {% for item in order.items.all %}
+            <div class="order-item">
+
+                {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/80" alt="No Image">
+                {% endif %}
+
+                <div class="item-details">
+                    <h4>{{ item.product.name }}</h4>
+                    <p>Qty: {{ item.quantity }}</p>
+                    <p>Price: ₹ {{ item.price }}</p>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            🛒 No orders found. Start shopping!
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

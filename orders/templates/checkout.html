@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(to right, #f8f9fb, #eef1f5);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        .header {
+            background: #2874f0;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Layout */
+        .page {
+            max-width: 1150px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        /* Left Form Box */
+        .checkout-box {
+            background: #fff;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+
+        .checkout-box h3 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #222;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: #fafafa;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2874f0;
+            box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.15);
+            background: white;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: none;
+        }
+
+        /* Button */
+        .place-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #fb641b;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .place-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(251, 100, 27, 0.35);
+        }
+
+        /* Right Summary */
+        .summary-box {
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary-box h3 {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .secure {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>Checkout</h2>
+    <a href="/cart/">← Back to Cart</a>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+    <!-- LEFT: FORM -->
+    <div class="checkout-box">
+        <h3>Delivery Details</h3>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" placeholder="Enter phone number" required>
+
+            <label>Delivery Address</label>
+            <textarea name="address" placeholder="Enter full delivery address" required></textarea>
+
+            <button type="submit" class="place-btn">Place Order</button>
+        </form>
+    </div>
+
+    <!-- RIGHT: SUMMARY -->
+    <div class="summary-box">
+        <h3>Order Summary</h3>
+
+        {% for product in products %}
+            <div class="item-row">
+                <span>{{ product.name }} x{{ product.qty }}</span>
+                <span>₹ {{ product.subtotal }}</span>
+            </div>
+        {% endfor %}
+
+        <div class="total-row">
+            <span>Total</span>
+            <span>₹ {{ total }}</span>
+        </div>
+
+        <div class="secure">✅ 100% Secure Checkout</div>
+    </div>
+
+</div>
+
+</body>
+</html>

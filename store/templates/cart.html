@@ -213,46 +213,70 @@
         <span class="price">₹ {{ product.price }}</span>
     </p>
 
-    <!-- QUANTITY CONTROLS -->
-    <div style="margin-top:10px; display:flex; align-items:center; gap:10px;">
+<!-- FLIPKART STYLE QUANTITY CONTROLS -->
+<div style="margin-top:12px; display:flex; align-items:center; gap:12px;">
 
+    <span style="font-size:14px; font-weight:600; color:#444;">
+        Qty:
+    </span>
+
+    <div style="display:flex; align-items:center; border:1px solid #ddd;
+                border-radius:8px; overflow:hidden; background:#fff;">
+
+        <!-- Decrease -->
         <a href="{% url 'decrease_qty' product.id %}"
-           style="padding:6px 12px;
-                  background:#e0e0e0;
-                  border-radius:6px;
+           style="padding:6px 10px;
+                  background:#f8f8f8;
                   text-decoration:none;
                   font-weight:bold;
-                  color:#333;">
+                  font-size:18px;
+                  color:#333;
+                  border-right:1px solid #ddd;">
             −
         </a>
 
-        <span style="font-weight:bold; font-size:16px;">
+        <!-- Quantity -->
+        <span style="padding:8px 18px;
+                     font-weight:bold;
+                     font-size:15px;
+                     min-width:40px;
+                     text-align:center;
+                     color:#222;">
             {{ product.qty }}
         </span>
 
+        <!-- Increase -->
         <a href="{% url 'increase_qty' product.id %}"
-           style="padding:6px 12px;
-                  background:#2874f0;
-                  border-radius:6px;
+           style="padding:6px 10px;
+                  background:#f8f8f8;
                   text-decoration:none;
                   font-weight:bold;
-                  color:#fff;">
+                  font-size:18px;
+                  color:#2874f0;
+                  border-left:1px solid #ddd;">
             +
         </a>
 
-
     </div>
 
-    
-    <a href="{% url 'remove_from_cart' product.id %}"
-       style="display:inline-block;
-              margin-top:15px;
-              color:#d32f2f;
-              font-size:15px;
-              font-weight:bold;
-              text-decoration:none;">
-         Remove
-    </a>
+</div>
+
+
+
+  <a href="{% url 'remove_from_cart' product.id %}"
+   style="display:inline-block;
+          margin-top:12px;
+          padding:6px 12px;
+          background:#d32f2f;
+          color:white;
+          font-size:12px;
+          font-weight:bold;
+          border-radius:6px;
+          text-decoration:none;">
+    Remove
+</a>
+
+
 </div>
 
 
@@ -278,7 +302,8 @@
             <span>₹ {{ total }}</span>
         </div>
 
-        <a href="#" class="checkout-btn">Proceed to Checkout</a>
+        <a href="{% url 'checkout' %}" class="checkout-btn">Proceed to Checkout</a>
+
     </div>
 
 </div>
